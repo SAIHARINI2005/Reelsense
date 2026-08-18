@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    background-color: #f8fafc;
+    color: #0f172a;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* High Density Sleek Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+
+  /* Default Universal Accessible Focus Ring */
+  *:focus-visible {
+    outline: 2px solid #4f46e5;
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================
+ * ACCESSIBILITY MODES & THEME ENHANCEMENTS
+ * ========================================== */
+
+/* 1. Large Text Mode */
+.a11y-large-text {
+  font-size: 112%;
+  line-height: 1.6;
+}
+
+.a11y-large-text button,
+.a11y-large-text a,
+.a11y-large-text input {
+  min-height: 38px;
+}
+
+.a11y-large-text h1 {
+  font-size: 1.35rem;
+}
+.a11y-large-text h2 {
+  font-size: 1.25rem;
+}
+.a11y-large-text h3 {
+  font-size: 1.1rem;
+}
+.a11y-large-text h4 {
+  font-size: 1rem;
+}
+.a11y-large-text p,
+.a11y-large-text span {
+  font-size: 0.95rem;
+}
+
+/* 2. High Contrast Mode */
+.a11y-high-contrast {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+.a11y-high-contrast *:focus-visible {
+  outline: 3px solid #000000 !important;
+  outline-offset: 3px !important;
+}
+
+.a11y-high-contrast .bg-white {
+  background-color: #ffffff !important;
+  border-color: #0f172a !important;
+  border-width: 1.5px !important;
+}
+
+.a11y-high-contrast .bg-slate-50,
+.a11y-high-contrast .bg-slate-100 {
+  background-color: #f1f5f9 !important;
+  border-color: #1e293b !important;
+}
+
+.a11y-high-contrast .text-slate-400,
+.a11y-high-contrast .text-slate-500 {
+  color: #1e293b !important;
+  font-weight: 600 !important;
+}
+
+.a11y-high-contrast .text-slate-600,
+.a11y-high-contrast .text-slate-700 {
+  color: #000000 !important;
+  font-weight: 600 !important;
+}
+
+.a11y-high-contrast button {
+  border-width: 1.5px !important;
+}
+
+.a11y-high-contrast .border-slate-200,
+.a11y-high-contrast .border-slate-100 {
+  border-color: #334155 !important;
+}
+
+/* 3. Reduced Motion Mode */
+.a11y-reduce-motion *,
+.a11y-reduce-motion *::before,
+.a11y-reduce-motion *::after,
+@media (prefers-reduced-motion: reduce) {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}
+
+.a11y-reduce-motion .animate-pulse,
+.a11y-reduce-motion .animate-spin,
+.a11y-reduce-motion .animate-bounce,
+.a11y-reduce-motion .animate-ping {
+  animation: none !important;
+}
+
+/* 4. Enhanced Keyboard Focus Outline Mode */
+.a11y-keyboard-mode *:focus-visible {
+  outline: 3px solid #4338ca !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.25) !important;
+}
+
+/* 5. Screen Reader Utilities */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.sr-only-focusable:focus {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 9999;
+  width: auto;
+  height: auto;
+  padding: 8px 16px;
+  margin: 0;
+  overflow: visible;
+  clip: auto;
+  white-space: normal;
+  background-color: #4f46e5;
+  color: #ffffff;
+  font-weight: 700;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+  outline: 3px solid #ffffff;
+}
